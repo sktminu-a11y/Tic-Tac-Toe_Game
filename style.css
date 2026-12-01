@@ -1,0 +1,201 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #17172f, #29294d, #423b67);
+    color: white;
+    padding: 20px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 30px 25px;
+    border-radius: 25px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+}
+
+header h1 {
+    font-size: 2.3rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ff8fab, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    color: #c5c5dc;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0 20px;
+}
+
+.player {
+    flex: 1;
+    padding: 12px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 15px;
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.player.active {
+    border-color: #ff8fab;
+    background: rgba(255,143,171,0.12);
+}
+
+.player .symbol {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ff8fab;
+}
+
+#playerO .symbol {
+    color: #a5b4fc;
+}
+
+.player span:nth-child(2) {
+    font-size: 0.8rem;
+    color: #d5d5e8;
+}
+
+.player h2 {
+    margin-top: 5px;
+    font-size: 1.5rem;
+}
+
+.status {
+    margin-bottom: 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #f8c9d8;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+.cell {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 15px;
+    font-size: 3rem;
+    font-weight: 800;
+    cursor: pointer;
+    color: white;
+    transition: 0.25s;
+}
+
+.cell:hover:not(:disabled) {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.04);
+}
+
+.cell:disabled {
+    cursor: not-allowed;
+}
+
+.cell.x {
+    color: #ff8fab;
+}
+
+.cell.o {
+    color: #a5b4fc;
+}
+
+.cell.winner {
+    background: rgba(108, 230, 170, 0.25);
+    border: 2px solid #6ce6aa;
+    animation: pulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.04);
+    }
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.buttons button {
+    flex: 1;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#restartBtn {
+    background: #ff8fab;
+    color: #24172c;
+}
+
+#newGameBtn {
+    background: #a5b4fc;
+    color: #17172f;
+}
+
+.buttons button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+footer {
+    margin-top: 25px;
+    color: #aaaac4;
+    font-size: 0.75rem;
+}
+
+@media (max-width: 400px) {
+
+    .game-container {
+        padding: 22px 15px;
+    }
+
+    header h1 {
+        font-size: 1.9rem;
+    }
+
+    .cell {
+        font-size: 2.5rem;
+    }
+
+    .buttons button {
+        font-size: 0.75rem;
+    }
+}
